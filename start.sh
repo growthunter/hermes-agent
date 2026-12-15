@@ -5,8 +5,8 @@ set -e
 # PATH and the Railway service variables are visible (same as upstream's
 # docker/main-wrapper.sh).
 if [ -z "${HERMES_START_ENV_READY:-}" ] && [ -x /command/with-contenv ]; then
-    export HERMES_START_ENV_READY=1
-    exec /command/with-contenv bash "$0" "$@"
+    # Set the guard after s6 restores the container environment.
+    exec /command/with-contenv /usr/bin/env HERMES_START_ENV_READY=1 bash "$0" "$@"
 fi
 
 export HOME=/opt/data
